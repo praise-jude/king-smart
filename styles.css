@@ -140,3 +140,55 @@ h3 { font-size: 1.1rem; }
 .contact { background: linear-gradient(rgba(11, 37, 69, .90), rgba(11, 37, 69, .94)), url("images/solar-farm.webp") center / cover no-repeat; }
 @media (max-width: 640px) { .pic.photo { aspect-ratio: 4 / 3; } .wide-photo img { aspect-ratio: 16 / 9; } }
 .wide-photo.full img { aspect-ratio: auto; }
+
+/* Every screen size: comfortable taps, readable labels, and sections that don't hide under the sticky header. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+section[id], main[id] { scroll-margin-top: 84px; }
+.kind { font-size: .78rem; }
+.menu-btn { min-width: 44px; min-height: 44px; }
+.nav a:not(.btn) { padding: .55rem .2rem; }
+.contact-list a { display: inline-block; padding: .55rem 0; }
+.foot a { display: inline-block; padding: .3rem 0; }
+.product .body .btn { min-height: 40px; }
+@media (max-width: 640px) {
+  .nav a:not(.btn) { padding: .7rem .2rem; }
+  .nav a.btn { padding: .8rem 1rem; }
+  .cta .btn { flex: 1 1 auto; text-align: center; }
+  /* Two products a row on phones, so the list isn't one very long column. */
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .product .body { padding: .7rem .75rem .85rem; }
+  .product h3 { font-size: .98rem; }
+  .product .body p { font-size: .85rem; }
+  .product .body .btn { align-self: stretch; text-align: center; padding: .55rem .6rem; font-size: .88rem; }
+  .pic, .pic.photo { aspect-ratio: 1 / 1; padding: .5rem; }
+  .filters { gap: .4rem; }
+  .chip { padding: .55rem .95rem; min-height: 42px; }
+  .pack, .quote { padding: 1.25rem; }
+  .steps li { padding-left: 3.3rem; }
+  .wa-float { right: 14px; bottom: 14px; }
+}
+/* Very small phones: one product a row again, so names and buttons have room. */
+@media (max-width: 359px) {
+  .products { grid-template-columns: 1fr; }
+  .pic, .pic.photo { aspect-ratio: 4 / 3; }
+  .wrap { width: calc(100% - 1.5rem); }
+  .brand img { height: 44px; }
+}
+/* Big screens: a little more room. */
+@media (min-width: 1600px) {
+  .wrap { width: min(1280px, 100% - 4rem); }
+}
+/* Tablets: three products and all three packages in a row; the diagram doesn't fill the whole screen. */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .product .body { padding: .85rem .9rem 1rem; }
+  .diagram { max-width: 560px; }
+  .hero-art { max-width: 520px; }
+}
+@media (min-width: 700px) and (max-width: 900px) {
+  .packs { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .pack { padding: 1.25rem; }
+}
+/* 16 products: 4 a row from 700px up (no lone card at the end). */
+@media (min-width: 700px) { .products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 700px) and (max-width: 900px) { .product .body p { font-size: .86rem; } .product h3 { font-size: 1rem; } }
