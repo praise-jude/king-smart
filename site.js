@@ -4,7 +4,7 @@ const CONTACT = {
   phone: "0706 385 6522",     // (shown and used for the Call button)
   whatsapp: "2347063856522", // (international form, no + or spaces)
   email: "",      // e.g. "sales@kingsmart.ng"
-  address: "",    // e.g. "12 Example Street, Ikeja, Lagos"
+  address: "No 12 Luvu Dadaki, by Angwa Lemu Road, Masaka, Karu, Nasarawa State, Nigeria",
   hours: "Monday – Saturday, 8am – 6pm",
 };
 
