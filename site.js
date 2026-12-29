@@ -1,8 +1,8 @@
 // King Smart website. Contact details live in CONTACT below: fill them in and every button on the page uses them.
 // Leave a value empty ("") and the page simply leaves that line out.
 const CONTACT = {
-  phone: "",      // e.g. "0803 000 0000"  (shown and used for the Call button)
-  whatsapp: "",   // e.g. "2348030000000"  (international form, no + or spaces)
+  phone: "0706 385 6522",     // (shown and used for the Call button)
+  whatsapp: "2347063856522", // (international form, no + or spaces)
   email: "",      // e.g. "sales@kingsmart.ng"
   address: "",    // e.g. "12 Example Street, Ikeja, Lagos"
   hours: "Monday – Saturday, 8am – 6pm",
