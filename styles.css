@@ -37,7 +37,7 @@ h3 { font-size: 1.1rem; }
 .cta { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.6rem 0 1.2rem; }
 .ticks { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--muted); font-size: .95rem; }
 .ticks li::before { content: "✓ "; color: var(--teal); font-weight: 700; }
-.hero-art svg { width: 100%; filter: drop-shadow(0 20px 40px rgba(11, 37, 69, .15)); }
+
 
 .section { padding: 4.5rem 0; }
 .section.alt { background: var(--soft); }
@@ -122,3 +122,8 @@ h3 { font-size: 1.1rem; }
   .section { padding: 3.2rem 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Logo */
+.brand img { height: 60px; width: auto; }
+.hero-art img { width: 100%; height: auto; background: #fff; border-radius: 28px; padding: 1rem; box-shadow: 0 20px 40px rgba(11, 37, 69, .15); }
+@media (max-width: 640px) { .brand img { height: 50px; } }
