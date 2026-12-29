@@ -8,23 +8,23 @@ const CONTACT = {
   hours: "Monday – Saturday, 8am – 6pm",
 };
 
-// Sample products. Each picture is drawn in code (no photo files), so the page stays light on mobile data.
-// To show a real photo instead, put it in images/ and set photo: "images/name.jpg".
+// Sample products. Items without a photo use a picture drawn in code (no file to download).
+// To show a photo, put a 4:3 image in images/ and set photo: "images/name.webp" and alt: "what it shows".
 const PRODUCTS = [
-  { group: "solar", art: "panel", name: "Monocrystalline solar panels", spec: "300W – 550W · 25-year rated life", text: "High-efficiency panels for rooftops and ground mounts." },
+  { group: "solar", art: "panel", photo: "images/solar-panel-mono.webp", alt: "Two monocrystalline solar panels on a stand", name: "Monocrystalline solar panels", spec: "300W – 550W · 25-year rated life", text: "High-efficiency panels for rooftops and ground mounts." },
   { group: "solar", art: "bifacial", name: "Bifacial solar panels", spec: "450W – 600W", text: "Collect light on both sides for more power on open ground." },
-  { group: "solar", art: "mppt", name: "MPPT charge controllers", spec: "30A – 100A · 12/24/48V", text: "Get the most out of your panels and protect your batteries." },
+  { group: "solar", art: "mppt", photo: "images/mppt-controller.webp", alt: "Solar charge controller with display and terminals", name: "MPPT charge controllers", spec: "30A – 100A · 12/24/48V", text: "Get the most out of your panels and protect your batteries." },
   { group: "solar", art: "streetlight", name: "Solar street & flood lights", spec: "All-in-one · auto dusk-to-dawn", text: "For estates, compounds, streets and car parks." },
   { group: "solar", art: "mount", name: "Mounting kits & accessories", spec: "Rails, clamps, MC4 connectors", text: "Everything needed to fix panels firmly and safely." },
-  { group: "inverter", art: "inverter", name: "Pure sine wave inverters", spec: "1.5kVA – 5kVA", text: "Clean, quiet power that is safe for TVs, laptops and fridges." },
-  { group: "inverter", art: "hybrid", name: "Hybrid solar inverters", spec: "3.5kVA – 10kVA · built-in MPPT", text: "Grid, solar and battery in one smart unit with app monitoring." },
-  { group: "inverter", art: "lithium", name: "Lithium (LiFePO4) batteries", spec: "2.5kWh – 15kWh · 6000+ cycles", text: "Long life, fast charging and no maintenance." },
-  { group: "inverter", art: "tubular", name: "Tubular deep-cycle batteries", spec: "200Ah – 220Ah · 12V", text: "Tough, dependable batteries for everyday backup." },
+  { group: "inverter", art: "inverter", photo: "images/inverter.webp", alt: "Inverter unit with display, cooling fan and power outlets", name: "Pure sine wave inverters", spec: "1.5kVA – 5kVA", text: "Clean, quiet power that is safe for TVs, laptops and fridges." },
+  { group: "inverter", art: "hybrid", photo: "images/inverter-hybrid.webp", alt: "Wall-mounted hybrid inverter with display showing power and battery voltage", name: "Hybrid solar inverters", spec: "3.5kVA – 10kVA · built-in MPPT", text: "Grid, solar and battery in one smart unit with app monitoring." },
+  { group: "inverter", art: "lithium", photo: "images/battery-lithium.webp", alt: "Floor-standing lithium battery cabinet with control panel", name: "Lithium (LiFePO4) batteries", spec: "2.5kWh – 15kWh · 6000+ cycles", text: "Long life, fast charging and no maintenance." },
+  { group: "inverter", art: "tubular", photo: "images/battery-tubular.webp", alt: "12V deep-cycle battery with two terminals", name: "Tubular deep-cycle batteries", spec: "200Ah – 220Ah · 12V", text: "Tough, dependable batteries for everyday backup." },
   { group: "inverter", art: "stabilizer", name: "Stabilizers & AVRs", spec: "2kVA – 20kVA", text: "Protect your appliances from low and high voltage." },
   { group: "electrical", art: "breaker", name: "Circuit breakers & DB boxes", spec: "MCBs, RCDs, isolators", text: "Distribution boards and breakers for safe circuits." },
   { group: "electrical", art: "cable", name: "Cables & wires", spec: "1.5mm – 16mm · solar DC cable", text: "Quality copper wiring for houses, offices and solar." },
   { group: "electrical", art: "changeover", name: "Changeover switches", spec: "Manual & automatic (ATS)", text: "Switch safely between grid, generator and inverter." },
-  { group: "electrical", art: "bulb", name: "LED bulbs & panel lights", spec: "Energy-saving · long life", text: "Bright lighting that makes your batteries last longer." },
+  { group: "electrical", art: "bulb", photo: "images/led-bulb.webp", alt: "Energy-saving light bulb", name: "LED bulbs & panel lights", spec: "Energy-saving · long life", text: "Bright lighting that makes your batteries last longer." },
   { group: "electrical", art: "socket", name: "Sockets & switches", spec: "Single, double, industrial", text: "Durable fittings for homes and businesses." },
   { group: "electrical", art: "surge", name: "Surge protectors", spec: "AC & DC protection", text: "Guard your system against lightning and power surges." },
 ];
@@ -100,7 +100,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const waLink = (text) => CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}` : null;
 
 function picture(p) {
-  if (p.photo) return `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`;
+  if (p.photo) return `<img src="${esc(p.photo)}" alt="${esc(p.alt || p.name)}" width="1200" height="900" loading="lazy" decoding="async">`;
   return `<svg viewBox="0 0 160 120" role="img" aria-label="${esc(p.name)}">${ART[p.art] ?? ""}</svg>`;
 }
 
@@ -110,7 +110,7 @@ function renderProducts(group) {
     const ask = `Hello King Smart, please what is the price of: ${p.name} (${p.spec})?`;
     const href = waLink(ask) ?? "#contact";
     return `<article class="product">
-      <div class="pic ${p.group}">${picture(p)}</div>
+      <div class="pic ${p.group}${p.photo ? " photo" : ""}">${picture(p)}</div>
       <div class="body">
         <span class="kind">${esc(GROUP_NAME[p.group])}</span>
         <h3>${esc(p.name)}</h3>
